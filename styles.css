@@ -1,0 +1,443 @@
+/* Import a clean font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+/* Reset defaults for consistent layout */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Base body styles */
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh; /* Full viewport height */
+    scroll-behavior: smooth; /* Smooth scrolling */
+}
+
+/* Main container */
+#main {
+    max-width: 1200px;
+    margin: 0 auto; /* Center it */
+    padding: 2rem;
+}
+
+/* Header section */
+#main > div:first-child {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+#title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+#main > div:first-child p {
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* Image section */
+#img-div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 3rem;
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden; /* Hide overflow */
+}
+
+#image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease; /* Smooth hover effect */
+}
+
+#image:hover {
+    transform: scale(1.02);
+}
+
+#img-caption {
+    margin-top: 1rem;
+    font-size: 1rem;
+    color: #888;
+    font-style: italic;
+    text-align: center;
+}
+
+/* Tribute info and link */
+#tribute-info {
+    font-size: 1.1rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    color: #555;
+}
+
+#tribute-link {
+    display: block; /* Full width block */
+    text-align: center;
+    background: linear-gradient(45deg, #007aff, #0056b3);
+    color: white;
+    padding: 0.8rem 2rem;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease; /* Smooth transitions */
+    box-shadow: 0 4px 15px rgba(0, 122, 255, 0.3);
+    margin-bottom: 3rem;
+}
+
+#tribute-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 122, 255, 0.4);
+}
+
+/* Short data section */
+.short-data {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.short-data h2 {
+    font-size: 2rem;
+    color: #1a1a1a;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    position: relative; /* For the underline */
+}
+
+.short-data h2::after {
+    content: ''; /* Fake underline */
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(45deg, #007aff, #0056b3);
+    margin: 0.5rem auto;
+    border-radius: 2px;
+}
+
+.short-data p {
+    font-size: 1.05rem;
+    color: #555;
+    text-align: justify;
+    line-height: 1.8;
+}
+
+/* Timeline and achievements sections (shared base) */
+.time-line {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    max-width: 100%;
+    margin-bottom: 3rem;
+}
+
+.time-line h2 {
+    font-size: 2rem;
+    color: #1a1a1a;
+    margin-bottom: 2rem;
+    text-align: center;
+    position: relative;
+}
+
+.time-line h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(45deg, #007aff, #0056b3);
+    margin: 0.5rem auto;
+    border-radius: 2px;
+}
+
+/* List base styles */
+ul.flex.column {
+    list-style: none; /* Remove bullets */
+    position: relative;
+    padding-left: 2rem;
+}
+
+/* Vertical line for timeline only */
+ul.flex.column:not(.achievements)::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, #007aff, #0056b3);
+}
+
+/* List items base */
+li.flex {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    position: relative;
+    padding-left: 2rem;
+    transition: transform 0.2s ease;
+}
+
+li.flex:hover {
+    transform: translateX(5px);
+}
+
+/* Header row for lists (Year/Achievements and Milestone/Description) */
+li.flex:first-child {
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+    justify-content: space-between;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 1rem;
+    align-items: center;
+    padding-left: 2rem;
+}
+
+li.flex:first-child p {
+    text-align: center; /* Center header text */
+}
+
+li.flex:first-child::before {
+    content: none; /* No dot on header */
+}
+
+/* Dots for timeline items only */
+li.flex:not(:first-child):not(.achievements li)::before {
+    content: '';
+    position: absolute;
+    left: -42px;
+    top: 8px;
+    width: 12px;
+    height: 12px;
+    background: linear-gradient(45deg, #007aff, #0056b3);
+    border-radius: 50%;
+    z-index: 1;
+    box-shadow: 0 2px 4px rgba(0, 122, 255, 0.2);
+}
+
+/* Label column (Year or Achievement name) */
+li.flex:not(:first-child) p:first-child {
+    font-weight: 600;
+    color: #007aff;
+    min-width: 150px;
+    margin-right: 2rem;
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+
+/* Description column */
+li.flex p:last-child {
+    flex: 1;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Header label override (neutral color, fixed width) */
+li.flex:first-child p:first-child {
+    color: #1a1a1a;
+    min-width: 150px;
+    margin-right: 2rem;
+}
+
+/* Achievements-specific styles */
+ul.achievements {
+    padding-left: 0;
+}
+
+ul.achievements::before {
+    display: none; /* No line */
+}
+
+ul.achievements li.flex {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(to right, rgba(0, 122, 255, 0.05) 0%, transparent 100%);
+    border-radius: 12px;
+    border-left: 4px solid #007aff;
+    align-items: center;
+    padding-left: 1rem; /* Consistent padding */
+}
+
+ul.achievements li.flex:hover {
+    background: linear-gradient(to right, rgba(0, 122, 255, 0.1) 0%, transparent 100%);
+    box-shadow: 0 4px 12px rgba(0, 122, 255, 0.15);
+}
+
+ul.achievements li.flex:not(:first-child)::before {
+    display: none; /* No dots */
+}
+
+ul.achievements li.flex:not(:first-child) p:first-child {
+    color: #1a1a1a; /* Neutral color */
+    background: rgba(0, 122, 255, 0.1);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    white-space: nowrap;
+    line-height: 1.4;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+ul.achievements li.flex:first-child {
+    padding: 0.5rem 1rem;
+    background: none;
+    border-left: none;
+    border-bottom: 2px solid #e0e0e0;
+    margin-bottom: 1rem;
+}
+
+/* Legacy section */
+.time-line h3 {
+    font-size: 1.5rem;
+    color: #1a1a1a;
+    margin: 2rem 0 1rem 0;
+    padding-left: 2rem;
+    position: relative;
+}
+
+.time-line h3::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background: linear-gradient(45deg, #007aff, #0056b3);
+    border-radius: 50%;
+}
+
+.time-line p:last-of-type {
+    color: #666;
+    line-height: 1.7;
+    padding-left: 2rem;
+    font-style: italic;
+}
+
+.time-line:last-of-type {
+    margin-bottom: 0;
+}
+
+/* Responsive: Tablets and smaller */
+@media (max-width: 768px) {
+    #main {
+        padding: 1rem;
+    }
+
+    #title {
+        font-size: 2.5rem;
+    }
+
+    .short-data, .time-line {
+        padding: 1.5rem;
+    }
+
+    li.flex {
+        flex-direction: column; /* Stack vertically */
+        padding-left: 0;
+    }
+
+    li.flex p:first-child {
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+        min-width: auto;
+    }
+
+    ul.flex.column::before {
+        left: 10px;
+    }
+
+    li.flex:not(:first-child):not(.achievements li)::before {
+        left: -30px;
+    }
+
+    li.flex:first-child {
+        flex-direction: row;
+        justify-content: space-between;
+        font-size: 1rem;
+        align-items: center;
+    }
+
+    li.flex:first-child p {
+        text-align: center;
+    }
+
+    li.flex:first-child p:first-child {
+        min-width: auto;
+    }
+
+    .time-line h3 {
+        padding-left: 0;
+    }
+
+    .time-line h3::before {
+        left: -10px;
+    }
+
+    .time-line p:last-of-type {
+        padding-left: 0;
+    }
+
+    ul.achievements li.flex p:first-child {
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+        white-space: normal;
+    }
+
+    ul.achievements li.flex {
+        align-items: flex-start;
+        padding: 1rem;
+    }
+
+    ul.achievements li.flex:first-child {
+        align-items: center;
+    }
+}
+
+/* Responsive: Phones */
+@media (max-width: 480px) {
+    #title {
+        font-size: 2rem;
+    }
+
+    #img-div {
+        padding: 1rem;
+    }
+
+    li.flex p:first-child {
+        font-size: 1rem;
+    }
+
+    ul.achievements li.flex {
+        border-left-width: 3px;
+        padding: 0.75rem;
+    }
+
+    ul.achievements li.flex p:first-child {
+        margin-right: 1rem;
+    }
+}
